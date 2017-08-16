@@ -1,0 +1,1 @@
+[极光](https://www.jiguang.cn/)官方支持的 IM cordova 插件。
