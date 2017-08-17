@@ -1,4 +1,17 @@
-# UserInfo
+- [UserInfo](#userinfo)
+- [GroupInfo](#groupinfo)
+- [Conversation](#conversation)
+- [Message](#message)
+  - [TextMessage](#textmessage)
+  - [ImageMessage](#imagemessage)
+  - [VoiceMessage](#voicemessage)
+  - [LocationMessage](#locationmessage)
+  - [FileMessage](#filemessage)
+  - [CustomMessage](#custommessage)
+  - [EventMessage](#eventmessage)
+
+## UserInfo
+
 ```js
 type: 'user',
 username: string,           // 用户名
@@ -17,7 +30,8 @@ isInBlackList: boolean,     // 是否在黑名单中
 isFriend:boolean            // 是否为好友
 ```
 
-# GroupInfo
+## GroupInfo
+
 ```js
 type: 'group',
 id: string,                 // 群组 id
@@ -31,9 +45,11 @@ isNoDisturb: boolean,       // 是否免打扰
 isBlocked: boolean          // 是否屏蔽群消息
 ```
 
-# Conversation
-- 单聊：如果用户有昵称，`title` 显示昵称。否则显示 username。
+## Conversation
+
+- 单聊：如果用户有昵称，`title` 为昵称，否则为 username。
 - 群聊：如果未设置群名称，使用群成员中前五个人的名称拼接成 title。
+
 ```js
 title: string,                  // 会话标题
 latestMessage: Message,         // 最近的一条消息对象
@@ -42,8 +58,10 @@ conversationType: 'single' / 'group',
 target: UserInfo / GroupInfo    // 聊天对象信息
 ```
 
-# Message
-## TextMessage
+## Message
+
+### TextMessage
+
 ```js
 id: string,                     // 消息 id
 type: 'text',                   // 消息类型
@@ -54,7 +72,8 @@ text: string,                   // 消息内容
 extras: object                  // 附带的键值对
 ```
 
-## ImageMessage
+### ImageMessage
+
 `thumbPath` 为缩略图路径，在收到消息时默认会自动下载。如果要下载原图，需要调用 `downloadOriginalImage` 方法。
 
 ```js
@@ -66,7 +85,8 @@ extras: object,                // 附带的键值对
 thumbPath: string              // 图片的缩略图路径
 ```
 
-## VoiceMessage
+### VoiceMessage
+
 ```js
 id: string,                     // 消息 id
 type: 'voice',                  // 消息类型
@@ -77,7 +97,8 @@ path: string,                   // 语音文件路径
 duration: number                // 语音时长，单位秒
 ```
 
-## LocationMessage
+### LocationMessage
+
 ```js
 id: string,                     // 消息 id
 type: 'location',               // 消息类型
@@ -90,8 +111,10 @@ latitude: number,               // 纬度
 scale:number                    // 地图缩放比例
 ```
 
-## FileMessage
+### FileMessage
+
 如果要获取文件，需要调用 `downloadFile` 方法来下载文件。
+
 ```js
 id: string,                     // 消息 id
 type: 'file',                   // 消息类型
@@ -101,7 +124,8 @@ extras: object,                 // 附带的键值对
 fileName: string                // 文件名
 ```
 
-## CustomMessage
+### CustomMessage
+
 ```js
 id: string,                     // 消息 id
 type: 'custom',                 // 消息类型
@@ -111,7 +135,8 @@ extras: object,                 // 附带的键值对
 customObject: object            // 自定义键值对
 ```
 
-## EventMessage
+### EventMessage
+
 ```js
 type: 'event',           // 消息类型
 eventType: string,       // 'group_member_added' / 'group_member_removed' / 'group_member_exit'
