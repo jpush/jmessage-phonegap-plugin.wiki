@@ -1,4 +1,4 @@
-插件所提供的事件监听：
+插件所提供的监听事件：
 - [receiveMessage](#receivemessage): 收到聊天消息
 - [clickMessageNotification](#clickmessagenotification): 点击消息通知
 - [syncOfflineMessage](#syncofflinemessage): 同步离线消息
