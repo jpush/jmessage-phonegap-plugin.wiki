@@ -1,13 +1,13 @@
 插件所提供的事件监听：
-- [receiveMessage](#receiveMessage): 收到聊天消息
-- clickMessageNotification: 点击消息通知
-- syncOfflineMessage: 同步离线消息
-- syncRoamingMessage: 同步漫游消息
-- loginStateChanged: 登录状态变更
-- contactNotify: 好友相关事件
-- retractMessage: 消息撤回
+- [receiveMessage](#receivemessage): 收到聊天消息
+- clickMessageNotification(#clickmessagenotification): 点击消息通知
+- syncOfflineMessage(#syncofflinemessage): 同步离线消息
+- syncRoamingMessage(#syncroamingmessage): 同步漫游消息
+- loginStateChanged(#loginstatechanged): 登录状态变更
+- contactNotify(#contactnotify): 好友相关事件
+- retractMessage(#retractMessage): 消息撤回
 
-注意：必须先调用 `init` 方法进行初始化，事件监听才会生效。
+注意：必须先调用 `init` 方法进行 SDK 初始化，事件监听才会生效。
 
 ## receiveMessage
 收到聊天消息事件。
