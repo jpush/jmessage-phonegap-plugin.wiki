@@ -1,0 +1,5 @@
+- [Home](https://github.com/jpush/jmessage-phonegap-plugin/wiki)
+- [Installation Guide](https://github.com/jpush/jmessage-phonegap-plugin/wiki/Installation-Guide)
+- [APIs](https://github.com/jpush/jmessage-phonegap-plugin/wiki/APIs)
+- [Events](https://github.com/jpush/jmessage-phonegap-plugin/wiki/Events)
+- [Models](https://github.com/jpush/jmessage-phonegap-plugin/wiki/Models)
