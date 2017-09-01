@@ -1,7 +1,12 @@
 jmessage-phonegap-plugin 是[极光](https://www.jiguang.cn/)官方支持的 IM Cordova 插件，除了插件外 JMessage 还提供有 [REST API](https://docs.jiguang.cn/jmessage/server/rest_api_im/) 和后台管理系统，方便满足开发者在不同场景下的需求，提高了效率并减少了开发成本。
 
-## 功能特性
+## Contents
+- [Installation Guide](https://github.com/jpush/jmessage-phonegap-plugin/wiki/Installation-Guide)
+- [APIs](https://github.com/jpush/jmessage-phonegap-plugin/wiki/APIs)
+- [Events](https://github.com/jpush/jmessage-phonegap-plugin/wiki/Events)
+- [Models](https://github.com/jpush/jmessage-phonegap-plugin/wiki/Models)
 
+## 功能特性
 ### 整体特性
 - 支持消息类型： 文字、语音、图片、地理位置、文件以及自定义消息；
 - 聊天方式：单聊、群聊；
