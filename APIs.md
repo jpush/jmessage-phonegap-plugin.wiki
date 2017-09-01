@@ -1,6 +1,5 @@
 ## Contents
 
-- [Contents](#contents)
 - [初始化](#初始化)
   - [init](#init)
   - [setDebugMode](#setdebugmode)
@@ -8,10 +7,20 @@
   - [register](#register)
   - [login](#login)
   - [logout](#logout)
+  - [getMyInfo](#getmyinfo)
   - [getUserInfo](#getuserinfo)
   - [updateMyPassword](#updatemypassword)
   - [updateMyAvatar](#updatemyavatar)
   - [updateMyInfo](#updatemyinfo)
+- [群组](#群组)
+  - [createGroup](#creategroup)
+  - [getGroupIds](#getgroupids)
+  - [getGroupInfo](#getgroupinfo)
+  - [updateGroupInfo](#updategroupinfo)
+  - [addGroupMembers](#addgroupmembers)
+  - [removeGroupMembers](#removegroupmembers)
+  - [getGroupMembers](#getgroupmembers)
+  - [exitGroup](#exitgroup)
 - [聊天](#聊天)
   - [sendTextMessage](#sendtextmessage)
   - [sendImageMessage](#sendimagemessage)
@@ -32,9 +41,26 @@
   - [getConversation](#getconversation)
   - [getConversations](#getconversations)
   - [resetUnreadMessageCount](#resetunreadmessagecount)
+- [好友](#好友)
+  - [sendInvitationRequest](#sendinvitationrequest)
+  - [acceptInvitation](#acceptinvitation)
+  - [declineInvitation](#declineinvitation)
+  - [getFriends](#getfriends)
+  - [removeFromFriendList](#removefromfriendlist)
+  - [updateFriendNoteName](#updatefriendnotename)
+  - [updateFriendNoteText](#updatefriendnotetext)
+- [黑名单](#黑名单)
+  - [addUsersToBlacklist](#adduserstoblacklist)
+  - [removeUsersFromBlacklist](#removeusersfromblacklist)
+  - [getBlacklist](#getblacklist)
+- [免打扰](#免打扰)
+  - [setNoDisturb](#setnodisturb)
+  - [setNoDisturbGlobal](#setnodisturbglobal)
+  - [isNoDisturbGlobal](#isnodisturbglobal)
+  - [getNoDisturbList](#getnodisturblist)
 - [事件监听](#事件监听)
 
-> 对于 ionic 项目，需要先定义 `declare var JMessage: any`。
+> 对于 ionic 项目，需要在 .ts 文件中声明 `declare var JMessage: any`
 
 所有 API 基本为 `do(params, successCallback, errorCallback)` 的形式（有些方法不需要回调函数），其中 `params` 为 object， `successCallback` 和 `errorCallback` 为 function，并会通过参数返回调用结果。
 
@@ -226,11 +252,13 @@ JMessage.updateMyInfo({ nickname: 'nickname' },
 #### 参数说明
 
 - nickname: 昵称。不支持字符 "\n" 和 "\r"；长度限制：Byte (0~64)。
-- birthday: 生日日期的毫秒数。
+- birthday: 生日日期的毫秒数；Number 类型。
 - gender: 必须为 'male', 'female' 和 'unknown' 中的一种。
 - 其余都为 `string` 类型，支持全部字符串；长度限制为 Byte (0~250)。
 
 ## 群组
+
+目前支持创建、退出群组；添加、移除群成员以及向群组发送群聊会话。
 
 ### createGroup
 
@@ -253,6 +281,148 @@ JMessage.createGroup({ name: 'group_name', desc: 'group_desc' },
 
 - name: 群组名。不支持 "\n" 和 "\r" 字符，长度限制为 0 ~ 64 Byte。
 - desc: 群组描述。长度限制为 0 ~ 250 Byte。
+
+### getGroupIds
+
+获取当前用户所加入的群组 ID 列表。
+
+#### 示例
+
+```js
+JMessage.getGroupIds((groupIdArr) => {  // 群组 id 数组
+  // do something.
+
+}, (error) => {
+    var code = error.code
+    var desc = error.description
+})
+```
+
+### getGroupInfo
+
+获取群组信息。
+
+#### 示例
+
+```js
+JMessage.getGroupInfo({id: 'groupId'},
+  (groupInfo) => {
+    // do something.
+
+  }, (error) => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+### updateGroupInfo
+
+更新群组信息。
+
+#### 示例
+
+```js
+JMessage.getGroupInfo({id: 'groupId', newName: 'new_group_name', newDesc: 'new_group_desc'},
+  (groupInfo) => {
+    // do something.
+
+  }, (error) => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+
+- id: 群组 id。
+- newName: 新的群组名称。不支持 "\n" 和 "\r" 字符，长度要求为 0 ~ 64 Byte。
+- newDesc: 新的群组详细描述。长度要求为 0 ~ 250 Byte。
+
+### addGroupMembers
+
+添加群成员。
+
+#### 示例
+
+```js
+JMessage.addGroupMembers({id: 'groupId', usernameArray: ['user1', 'user2'], appKey: 'appKey'},
+  () => {
+
+  }, (error) => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+
+- id: 群组 id。
+- usernameArray: 被添加的用户名数组。
+- appKey: 待添加用户所在应用的 AppKey。如果为空或不填，默认为当前应用。
+
+### removeGroupMembers
+
+移除群组成员。
+
+#### 示例
+
+```js
+JMessage.removeGroupMembers({ id: 'groupId', usernameArray: ['user1', 'user2'], appKey: 'appKey' },
+  () => {
+
+  }, (error) => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+
+- id: 群组 id。
+- usernameArray: 被添加的用户名数组。
+- appKey: 待添加用户所在应用的 AppKey。如果为空或不填，默认为当前应用。
+
+### getGroupMembers
+
+获取群组成员列表。
+
+#### 示例
+
+```js
+JMessage.getGroupMembers({ id: 'groupId' },
+  (userArray) => {  // 用户对象数组
+    // do something.
+
+  }, (error) => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+
+- id: 群组 id。
+
+### exitGroup
+
+退出群组。
+
+#### 示例
+
+```js
+JMessage.exitGroup({ id: 'groupId'},
+  () => {
+    // do something.
+
+  }, (error) => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+
+- id: 群组 id。
 
 ## 聊天
 
@@ -616,7 +786,7 @@ JMessage.downloadOriginalImage({ type: 'single', username: 'username',
 
 下载语音文件。如果已经下载，会直接返回本地文件路径，不会重复下载。
 
-### 示例
+#### 示例
 
 ```js
 JMessage.downloadVoiceFile({ type: 'single', username: 'username',
@@ -855,7 +1025,7 @@ JMessage.sendInvitationRequest({ username: 'username', appKey: 'appKey', reason:
 #### 参数说明
 
 - username: 对方用户的用户名。
-- appKey: 对方用户所属应用的 AppKey，如果为空则默认为当前应用。
+- appKey: 对方用户所属应用的 AppKey，如果为空或不填则默认为当前应用。
 - reason: 申请理由。
 
 ### acceptInvitation
@@ -878,7 +1048,7 @@ JMessage.acceptInvitation({ username: 'username', appKey: 'appKey' },
 #### 参数说明
 
 - username: 申请发送用户的用户名。
-- appKey: 申请发送用户所在应用的 AppKey。
+- appKey: 申请发送用户所在应用的 AppKey，为空或不填则默认为当前用户。
 
 ### declineInvitation
 
@@ -900,7 +1070,7 @@ JMessage.declineInvitation({ username: 'username', appKey: 'appKey', reason: '�
 #### 参数说明
 
 - username: 申请发送用户的用户名。
-- appKey: 申请发送用户所在应用的 AppKey。
+- appKey: 申请发送用户所在应用的 AppKey，为空或不填则默认为当前用户。
 - reason: 拒绝理由。长度要求为 0 ~ 250 Byte。
 
 ### getFriends
@@ -956,7 +1126,7 @@ JMessage.updateFriendNoteName({ username: 'username', appKey: 'appKey', noteName
 #### 参数说明
 
 - username: 好友的用户名。
-- appKey: 好友所属应用的 AppKey，如果为空默认为当前应用。
+- appKey: 好友所属应用的 AppKey，如果为空或不填默认为当前应用。
 - noteName: 备注名。不支持 "\n" 和 "\r" 字符，长度要求为 0 ~ 64 Byte。
 
 ### updateFriendNoteText
@@ -979,8 +1149,170 @@ JMessage.updateFriendNoteText({ username: 'username', appKey: 'appKey', noteText
 #### 参数说明
 
 - username: 好友的用户名。
-- appKey: 好友所属应用的 AppKey，如果为空默认为当前应用。
+- appKey: 好友所属应用的 AppKey，如果为空或不填默认为当前应用。
 - noteText: 备注名。长度要求为 0 ~ 250 Byte。
+
+## 黑名单
+
+当用户被加入到黑名单后，我方依旧能给对方发消息，但当对方给我们发消息时会返回指定错误码，提示发送消息失败。
+
+### addUsersToBlacklist
+
+批量加入用户到黑名单。
+
+#### 示例
+
+```js
+JMessage.addUsersToBlacklist({ usernameArray: ['user1', 'user2'], appKey: 'appKey' },
+  () => {
+    // do something.
+
+  }, (error) => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+
+- usernameArray: 待添加的用户名数组。
+- appKey: 待添加用户所属应用的 AppKey，如果为空或不填，默认为当前应用。
+
+### removeUsersFromBlacklist
+
+批量将用户从黑名单中移除。
+
+#### 示例
+
+```js
+JMessage.removeUsersFromBlacklist({ usernameArray: ['user1', 'user2'], appKey: 'appKey' },
+  () => {
+    // do something.
+
+  }, (error) => {
+    var code = error.code
+    var desc = error.description
+ )
+```
+
+#### 参数说明
+
+- usernameArray: 待添加的用户名数组。
+- appKey: 待添加用户所属应用的 AppKey，如果为空或不填，默认为当前应用。
+
+### getBlacklist
+
+获取被当前用户加入黑名单的用户列表。
+
+#### 示例
+
+```js
+JMessage.getBlacklist((userArray) => {
+  // do something.
+
+}, (error) => {
+  var code = error.code
+  var desc = error.description
+})
+```
+
+#### 返回值说明
+
+- userArray: 在黑名单中用户的 [UserInfo](https://github.com/jpush/jmessage-phonegap-plugin/wiki/Models#userinfo) 数组。
+
+## 免打扰
+
+当设置免打扰后 SDK 不会弹出默认的通知提示，但消息事件照常触发。
+
+### setNoDisturb
+
+设置对某个用户或群组是否免打扰。
+
+#### 示例
+
+```js
+JMessage.setNoDisturb({ type: 'single', username: 'username', isNoDisturb: true },
+  () => {
+    // do something.
+
+  }, (error) => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+
+- type: 'single' / 'group'，指明是用户还是群组。
+- username: 用户名。当 type 为 'single' 时必填。
+- appKey: 用户所在应用的 appKey，如果为空或不填，默认为当前应用。
+- groupId: 群组 id。当 type 为 'group' 时必填。
+- isNoDisturb: `true` / `false`
+
+### setNoDisturbGlobal
+
+设置全局免打扰。
+
+#### 示例
+
+```js
+JMessage.setNoDisturbGlobal({ isNoDisturb: true },
+  () => {
+    // do something.
+
+  }, (error) => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+
+- isNoDisturb: boolean 类型。true: 开启免打扰；false: 关闭免打扰。
+
+### isNoDisturbGlobal
+
+判断当前是否开启了全局免打扰。
+
+#### 示例
+
+```js
+JMessage.isNoDisturbGlobal((result) => {
+  var isNoDisturb = result.isNoDisturb
+
+}, (error) => {
+  var code = error.code
+  var desc = error.description
+})
+```
+
+#### 返回值说明
+
+- result:
+  - isNoDisturb: 是否开启全局免打扰。
+
+### getNoDisturbList
+
+获取免打扰列表。
+
+#### 示例
+
+```js
+JMessage.getNoDisturbList((result) => {
+  var userInfoArr = result.userInfoArray
+  var groupInfoArr = result.groupInfoArray
+
+}, (error) => {
+  var code = error.code
+  var desc = error.description
+})
+```
+
+#### 返回值说明
+
+- result:
+  - userInfoArray: 处于免打扰状态的[用户信息](https://github.com/jpush/jmessage-phonegap-plugin/wiki/Models#userinfo)列表；
+  - groupInfoArray: 处于免打扰状态的[群组信息](https://github.com/jpush/jmessage-phonegap-plugin/wiki/Models#groupinfo)列表。
 
 ## 事件监听
 
