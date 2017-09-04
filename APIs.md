@@ -1002,8 +1002,9 @@ JMessage.resetUnreadMessageCount({ type: 'single', username: 'username', appKey:
 
 ## 好友
 
-JMessage 好友模块仅实现对用户好友关系的托管，以及相关好友请求的发送与接收。
-除此之外更多的功能，比如仅允许好友间聊天需要开发者自行实现。
+JMessage SDK 本身是属于无好友模式，即 JMessage 中的任意两个用户不需要建立好友关系也能聊天。JMessage 仅提供好友关系的托管，以及相关好友请求的发送与接收。
+
+除此之外更多基于好友关系之上的功能，比如仅允许好友间聊天需要开发者自行实现。
 
 ### sendInvitationRequest
 
