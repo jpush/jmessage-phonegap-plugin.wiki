@@ -11,6 +11,8 @@
   - [getUserInfo](#getuserinfo)
   - [updateMyPassword](#updatemypassword)
   - [updateMyAvatar](#updatemyavatar)
+  - [downloadThumbUserAvatar](#downloadthumbuseravatar)
+  - [downloadOriginalUserAvatar](#downloadoriginaluseravatar)
   - [updateMyInfo](#updatemyinfo)
 - [群组](#群组)
   - [createGroup](#creategroup)
@@ -231,6 +233,54 @@ JMessage.updateMyAvatar({ imgPath: 'img_local_path' },
 
   - Android：`/storage/emulated/0/DCIM/Camera/IMG_20160526_130223.jpg`
   - iOS：`/var/mobile/Containers/Data/Application/7DC5CDFF-6581-4AD3-B165-B604EBAB1250/tmp/photo.jpg`
+
+### downloadThumbUserAvatar
+
+下载用户头像缩略图（不会重复下载）。
+
+#### 示例
+
+```js
+JMessage.downloadThumbUserAvatar({ username: 'username', appKey: 'target_user_appKey' },
+  (result) => {
+    var username = result.username
+    var appKey = result.appKey
+    var filePath = result.filePath  // 图片文件路径
+
+  }, (error) => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+
+- username: 用户名；
+- appKey: 用户所属应用的 AppKey，如果为空或不填则默认为当前应用。
+
+### downloadOriginalUserAvatar
+
+下载用户头像原图（不会重复下载）。
+
+#### 示例
+
+```js
+JMessage.downloadOriginalUserAvatar({ username: 'username', appKey: 'target_user_appKey' },
+  (result) => {
+    var username = result.username
+    var appKey = result.appKey
+    var filePath = result.filePath  // 图片文件路径
+
+  }, (error) => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+
+- username: 用户名；
+- appKey: 用户所属应用的 AppKey，如果为空或不填则默认为当前应用。
 
 ### updateMyInfo
 

@@ -54,7 +54,7 @@ isBlocked: boolean          // 是否屏蔽群消息
 
 ```js
 title: string,                  // 会话标题
-latestMessage: Message,         // 最近的一条消息对象
+latestMessage: Message,         // 最近的一条消息对象。如果不存在消息，则 conversation 对象中没有该属性。
 unreadCount: number,            // 未读消息数
 conversationType: 'single' / 'group',
 target: UserInfo / GroupInfo    // 聊天对象信息
