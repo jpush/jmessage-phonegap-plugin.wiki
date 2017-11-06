@@ -65,7 +65,8 @@ target: UserInfo / GroupInfo    // 聊天对象信息
 ### TextMessage
 
 ```js
-id: string,                     // 消息 id
+id: string,                     // 本地数据库中的消息 Id
+serverMessageId: string         // 对应服务器端的消息 Id
 type: 'text',                   // 消息类型
 from: UserInfo,                 // 消息发送者对象
 target: UserInfo / GroupInfo,   // 消息接收者对象
@@ -79,7 +80,8 @@ extras: object                  // 附带的键值对
 `thumbPath` 为缩略图路径，在收到消息时默认会自动下载。如果要下载原图，需要调用 `downloadOriginalImage` 方法。
 
 ```js
-id: string,                    // 消息 id
+id: string,                    // 本地数据库中的消息 Id
+serverMessageId: string        // 对应服务器端的消息 Id
 type: 'image',                 // 消息类型
 from: UserInfo,                // 消息发送者对象
 target: UserInfo / GroupInfo,  // 消息接收者对象
@@ -90,7 +92,8 @@ thumbPath: string              // 图片的缩略图路径
 ### VoiceMessage
 
 ```js
-id: string,                     // 消息 id
+id: string,                     // 本地数据库中的消息 Id
+serverMessageId: string         // 对应服务器端的消息 Id
 type: 'voice',                  // 消息类型
 from: UserInfo,                 // 消息发送者对象
 target: UserInfo / GroupInfo,   // 消息接收者对象
@@ -102,7 +105,8 @@ duration: number                // 语音时长，单位秒
 ### LocationMessage
 
 ```js
-id: string,                     // 消息 id
+id: string,                     // 本地数据库中的消息 Id
+serverMessageId: string         // 对应服务器端的消息 Id
 type: 'location',               // 消息类型
 from: UserInfo,                 // 消息发送者对象
 target: UserInfo / GroupInfo,   // 消息接收者对象
@@ -118,7 +122,8 @@ scale:number                    // 地图缩放比例
 如果要获取文件，需要调用 `downloadFile` 方法来下载文件。
 
 ```js
-id: string,                     // 消息 id
+id: string,                     // 本地数据库中的消息 Id
+serverMessageId: string         // 对应服务器端的消息 Id
 type: 'file',                   // 消息类型
 from: UserInfo,                 // 消息发送者对象
 target: UserInfo / GroupInfo,   // 消息接收者对象
@@ -129,7 +134,8 @@ fileName: string                // 文件名
 ### CustomMessage
 
 ```js
-id: string,                     // 消息 id
+id: string,                     // 本地数据库中的消息 Id
+serverMessageId: string         // 对应服务器端的消息 Id
 type: 'custom',                 // 消息类型
 from: UserInfo,                 // 消息发送者对象
 target: UserInfo / GroupInfo,   // 消息接收者对象

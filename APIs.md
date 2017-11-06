@@ -120,7 +120,8 @@ JMessage.setDebugMode({ enable: true })
 #### 示例
 
 ```js
-JMessage.register({ username: 'username', password: 'password'},
+JMessage.register({ username: 'username', password: 'password', nickname: 'nickname',
+  gender: 'male', extras: { key1: 'value1' }},
   () => {
     // do something.
 
@@ -134,6 +135,12 @@ JMessage.register({ username: 'username', password: 'password'},
 
 - username: 用户名。在应用中用于唯一标识用户，必须唯一。支持以字母或者数字开头，支持字母、数字、下划线、英文点（.）、减号、@。长度限制：Byte(4~128)。
 - password: 用户密码。不限制字符。长度限制：Byte(4~128)。
+- nickname: String，昵称。
+- address: String，具体地址。
+- birthday：Number, 生日。为具体日期的毫秒数。
+- gender：String，性别。支持 'male', 'female' 和 'unknown'。
+- region: String，地区。
+- extras: Object，自定义键值对，value 只能为字符串类型。
 
 ### login
 
