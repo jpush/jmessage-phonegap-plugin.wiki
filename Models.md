@@ -29,7 +29,8 @@ noteName: string,           // 备注名
 noteText: string,           // 备注信息
 isNoDisturb: boolean,       // 是否免打扰
 isInBlackList: boolean,     // 是否在黑名单中
-isFriend:boolean            // 是否为好友
+isFriend: boolean,          // 是否为好友
+extras: object              // 自定义键值对
 ```
 
 ## GroupInfo
