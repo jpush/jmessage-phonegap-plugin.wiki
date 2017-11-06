@@ -23,6 +23,9 @@
   - [removeGroupMembers](#removegroupmembers)
   - [getGroupMembers](#getgroupmembers)
   - [exitGroup](#exitgroup)
+  - [blockGroupMessage](#blockgroupmessage)
+  - [isGroupBlocked](#isgroupblocked)
+  - [getBlockedGroupList](#getblockedgrouplist)
 - [聊天](#聊天)
   - [sendTextMessage](#sendtextmessage)
   - [sendImageMessage](#sendimagemessage)
@@ -35,6 +38,8 @@
   - [downloadOriginalImage](#downloadoriginalimage)
   - [downloadVoiceFile](#downloadvoicefile)
   - [downloadFile](#downloadfile)
+  - [sendSingleTransCommand](#sendsingletranscommand)
+  - [sendGroupTransCommand](#sendgrouptranscommand)
 - [会话](#会话)
   - [createConversation](#createconversation)
   - [deleteConversation](#deleteconversation)
@@ -472,7 +477,69 @@ JMessage.exitGroup({ id: 'groupId'},
 
 #### 参数说明
 
-- id: 群组 id。
+- id: 群组 Id。
+
+### blockGroupMessage
+
+设置是否屏蔽指定群组消息。
+
+#### 示例
+
+```js
+JMessage.blockGroupMessage({ id: '15123', isBlock: true },
+  () => {
+    // do something.
+  }, (error) => {
+    var code = error.code
+    var desc = error.desc
+  })
+```
+
+#### 参数说明
+
+- id: 群组 Id。
+- isBlock: true - 屏蔽；false - 取消屏蔽。
+
+### isGroupBlocked
+
+查询指定群组是否被屏蔽。
+
+#### 示例
+
+```js
+JMessage.isGroupBlocked({ id: '15123' },
+  (result) => {
+    var isBlocked = result.isBlocked
+  }, (error) => {
+    var code = error.code
+    var desc = error.desc
+  })
+```
+
+#### 参数说明
+
+- id: 群组 Id。
+
+### getBlockedGroupList
+
+获取被当前登录用户屏蔽的群组列表。
+
+#### 示例
+
+```js
+JMessage.getBlockedGroupList((groupArr) => {
+  for (groupInfo in groupArr) {
+    // do something.
+  }
+}, (error) => {
+  var code = error.code
+  var desc = error.desc
+})
+```
+
+#### 返回值说明
+
+- groupArr: [群组对象](https://github.com/jpush/jmessage-phonegap-plugin/wiki/Models#groupinfo)数组。
 
 ## 聊天
 
@@ -885,6 +952,53 @@ JMessage.downloadFile({ type: 'single', username: 'username',
 - appKey: 对方用户所属应用的 AppKey。如果不填，默认为当前应用。
 - groupId: 对象群组 id。当 `type` 为 'group' 时，`groupId` 为必填。
 - messageId: 文件消息 id。
+
+### sendSingleTransCommand
+
+发送单聊透传命令消息。
+
+透传命令发送的命令后台不会为其离线保存，只会在对方用户在线的前提下将命令推送给对方。对方在收到命令之后也不会本地保存，不发送通知栏通知，整体快速响应。
+
+开发者可以通过命令透传拓展一些在线场景下的辅助功能，如：输入状态提示等。
+
+#### 示例
+
+```js
+JMessage.sendSingleTransCommand({ username:'target_username', appKey: '1251231412', message:'hello' },
+  () => { // success
+    // do something.
+  }, (error) => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+
+- username: 对方用户用户名；
+- appKey: 目标用户所属应用的 AppKey。如果不填，则默认为当前应用；
+- message: 透传消息内容。
+
+### sendGroupTransCommand
+
+发送群聊透传命令消息。
+
+#### 示例
+
+```js
+JMessage.sendGroupTransCommand({ groupId:'12512314', message:'hello' },
+  () => { // success
+    // do something.
+  }, (error) => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+
+- groupId: 目标群组 Id。
+- message: 透传消息内容。
 
 ## 会话
 
