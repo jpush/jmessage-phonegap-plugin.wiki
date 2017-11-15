@@ -550,6 +550,8 @@ JMessage.getBlockedGroupList((groupArr) => {
 
 ## 聊天
 
+注意在第一次发送消息之前，必须先调用 [createConversation](https://github.com/jpush/jmessage-phonegap-plugin/wiki/APIs#createconversation) 方法。
+
 ### sendTextMessage
 
 发送文本消息。
