@@ -272,7 +272,7 @@ JMessage.downloadThumbUserAvatar({ username: 'username', appKey: 'target_user_ap
 
 ### downloadOriginalUserAvatar
 
-下载用户头像原图（不会重复下载）。
+下载用户头像原图（不会重复下载）。如果用户未设置头像，返回的 filePath 为空字符串。
 
 #### 示例
 
