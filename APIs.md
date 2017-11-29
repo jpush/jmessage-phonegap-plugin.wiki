@@ -858,6 +858,9 @@ JMessage.retractMessage({type: 'single', username: 'username', appKey: 'appKey',
 
 从最新的消息开始获取历史消息。
 
+当 limit 为 -1 而 from >= 0 时，返回从 from 开始余下的所有历史消息。如果 from 大于历史消息总数，则返回空数组。
+例如：当 from = 0 && limit = -1 时，返回所有历史消息。
+
 #### 示例
 
 ```js
@@ -874,12 +877,12 @@ JMessage.getHistoryMessages({ type: 'single', username: 'username',
 
 #### 参数说明
 
-- type: 会话类型。可以为 'single' 或 'group'。
-- username: 对方用户的用户名。当 `type` 为 'single' 时，`username` 为必填。
-- appKey: 对方用户所属应用的 AppKey。如果不填，默认为当前应用。
-- groupId: 对象群组 id。当 `type` 为 'group' 时，`groupId` 为必填。
-- from: 第一条消息对应的下标，起始为 0。
-- limit: 消息数。当 from = 0 并且 limit = -1 时，返回所有的历史消息。
+- type: string, 会话类型。可以为 'single' 或 'group'。
+- username: string, 对方用户的用户名。当 `type` 为 'single' 时，`username` 为必填。
+- appKey: string, 对方用户所属应用的 AppKey。如果不填，默认为当前应用。
+- groupId: string, 对象群组 id。当 `type` 为 'group' 时，`groupId` 为必填。
+- from: number, 第一条消息对应的下标，起始为 0。
+- limit: number, 消息数。当 from = 0 并且 limit = -1 时，返回所有的历史消息。
 
 ### downloadOriginalImage
 
