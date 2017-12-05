@@ -589,8 +589,8 @@ JMessage.sendTextMessage({ type: 'group', groupId: 'target_group_id', text: 'hel
 - appKey: 对方用户所属应用的 AppKey。如果不填，默认为当前应用。
 - groupId: 对象群组 id。当 `type` 为 'group' 时，`groupId` 为必填。
 - text: 消息内容。
-- extras: 自定义键值对，value 必须为字符串类型。
-- messageSendingOptions: 消息发送配置参数（只对 Android 生效）。支持的属性：
+- extras:（可选）自定义键值对，value 必须为字符串类型。
+- messageSendingOptions:（可选）消息发送配置参数（只对 Android 生效）。支持的属性：
   - isShowNotification: 接收方是否针对此次消息发送展示通知栏通知。默认为 `true`。
   - isRetainOffline: 是否让后台在对方不在线时保存这条离线消息，等到对方上线后再推送给对方。默认为 `true`。
   - isCustomNotificationEnabled: 是否开启自定义接收方通知栏功能，设置为 `true` 后可设置下面的 `notificationTitle` 和 `notificationText`。默认未设置。
@@ -600,6 +600,8 @@ JMessage.sendTextMessage({ type: 'group', groupId: 'target_group_id', text: 'hel
 ### sendImageMessage
 
 发送图片消息，在收到消息时 SDK 默认会自动下载缩略图，如果要下载原图，需调用 `downloadOriginalImage` 方法。
+
+如果是发送外部存储中的图片，并且设备 Android 系统为 6.0 及以上，还需要动态请求 `WRITE_EXTERNAL_STORAGE` 权限。可使用 [android-permissions plugin](https://ionicframework.com/docs/native/android-permissions/)。
 
 #### 示例
 
@@ -648,6 +650,8 @@ JMessage.sendImageMessage({ type: 'group', groupId: 'target_group_id', path: 'im
 
 发送语音消息，在收到消息时 SDK 默认会自动下载语音文件，如果下载失败（即语音消息文件路径为空），可调用 `downloadVoiceFile` 手动下载。
 
+如果是发送外部存储中的图片，并且设备 Android 系统为 6.0 及以上，还需要动态请求 `WRITE_EXTERNAL_STORAGE` 权限。可使用 [android-permissions plugin](https://ionicframework.com/docs/native/android-permissions/)。
+
 #### 示例
 
 ```js
@@ -681,8 +685,8 @@ JMessage.sendVoiceMessage({ type: 'group', groupId: 'target_group_id', path: 'vo
 - appKey: 对方用户所属应用的 AppKey。如果不填，默认为当前应用。
 - groupId: 对象群组 id。当 `type` 为 'group' 时，`groupId` 为必填。
 - path: 本地音频文件的绝对路径。
-- extras: 自定义键值对，value 必须为字符串类型。
-- messageSendingOptions: 消息发送配置参数（只对 Android 生效）。支持的属性：
+- extras:（可选）自定义键值对，value 必须为字符串类型。
+- messageSendingOptions:（可选）消息发送配置参数（只对 Android 生效）。支持的属性：
   - isShowNotification: 接收方是否针对此次消息发送展示通知栏通知。默认为 `true`。
   - isRetainOffline: 是否让后台在对方不在线时保存这条离线消息，等到对方上线后再推送给对方。默认为 `true`。
   - isCustomNotificationEnabled: 是否开启自定义接收方通知栏功能，设置为 `true` 后可设置下面的 `notificationTitle` 和 `notificationText`。默认未设置。
@@ -691,7 +695,7 @@ JMessage.sendVoiceMessage({ type: 'group', groupId: 'target_group_id', path: 'vo
 
 ### sendCustomMessage
 
-发送自定义消息。
+发送自定义消息。在收到自定义消息时不会有通知提示。
 
 #### 示例
 
@@ -726,7 +730,7 @@ JMessage.sendCustomMessage({ type: 'group', groupId: 'target_group_id', path: 'v
 - appKey: 对方用户所属应用的 AppKey。如果不填，默认为当前应用。
 - groupId: 对象群组 id。当 `type` 为 'group' 时，`groupId` 为必填。
 - customObject: 自定义键值对，`value` 必须为字符串类型。
-- messageSendingOptions: 消息发送配置参数（只对 Android 生效）。支持的属性：
+- messageSendingOptions:（可选）消息发送配置参数（只对 Android 生效）。支持的属性：
   - isShowNotification: 接收方是否针对此次消息发送展示通知栏通知。默认为 `true`。
   - isRetainOffline: 是否让后台在对方不在线时保存这条离线消息，等到对方上线后再推送给对方。默认为 `true`。
   - isCustomNotificationEnabled: 是否开启自定义接收方通知栏功能，设置为 `true` 后可设置下面的 `notificationTitle` 和 `notificationText`。默认未设置。
@@ -775,8 +779,8 @@ JMessage.sendLocationMessage({ type: 'group', groupId: 'target_group_id',
 - longitude: 经度。
 - scale: 地图缩放比例。
 - address: 详细地址。
-- extras: 自定义键值对，value 必须为字符串类型。
-- messageSendingOptions: 消息发送配置参数（只对 Android 生效）。支持的属性：
+- extras:（可选）自定义键值对，value 必须为字符串类型。
+- messageSendingOptions:（可选）消息发送配置参数（只对 Android 生效）。支持的属性：
   - isShowNotification: 接收方是否针对此次消息发送展示通知栏通知。默认为 `true`。
   - isRetainOffline: 是否让后台在对方不在线时保存这条离线消息，等到对方上线后再推送给对方。默认为 `true`。
   - isCustomNotificationEnabled: 是否开启自定义接收方通知栏功能，设置为 `true` 后可设置下面的 `notificationTitle` 和 `notificationText`。默认未设置。
@@ -787,11 +791,13 @@ JMessage.sendLocationMessage({ type: 'group', groupId: 'target_group_id',
 
 发送文件消息。对方在收到文件消息时 SDK 不会自动下载，下载文件需手动调用 `downloadFile` 方法。
 
+如果是发送外部存储中的图片，并且设备 Android 系统为 6.0 及以上，还需要动态请求 `WRITE_EXTERNAL_STORAGE` 权限。可使用 [android-permissions plugin](https://ionicframework.com/docs/native/android-permissions/)。
+
 #### 示例
 
 ```js
 JMessage.sendFileMessage({ type: 'single', username: 'username', appKey: 'appKey',
-  path: 'file_path', extras: {key1: 'value1'}, messageSendingOptions: JMessage.messageSendingOptions },
+  path: 'file_path', fileName: 'file_name', extras: {key1: 'value1'}, messageSendingOptions: JMessage.messageSendingOptions },
   (msg) => {
     // do something.
 
@@ -802,8 +808,7 @@ JMessage.sendFileMessage({ type: 'single', username: 'username', appKey: 'appKey
 
 // or
 
-JMessage.sendFileMessage({ type: 'group', groupId: 'target_group_id', path: 'file_path',
-  extras: {key1: 'value1'}, messageSendingOptions: JMessage.messageSendingOptions },
+JMessage.sendFileMessage({ type: 'group', groupId: 'target_group_id', path: 'file_path', fileName: 'file_name', extras: {key1: 'value1'}, messageSendingOptions: JMessage.messageSendingOptions },
   (msg) => {
     // do something.
 
@@ -820,8 +825,9 @@ JMessage.sendFileMessage({ type: 'group', groupId: 'target_group_id', path: 'fil
 - appKey: 对方用户所属应用的 AppKey。如果不填，默认为当前应用。
 - groupId: 对象群组 id。当 `type` 为 'group' 时，`groupId` 为必填。
 - path: 本地文件的绝对路径。
-- extras: 自定义键值对，value 必须为字符串类型。
-- messageSendingOptions: 消息发送配置参数（只对 Android 生效）。支持的属性：
+- fileName:（可选）上传后文件的文件名。如果不填或为空，则默认使用文件原名。
+- extras:（可选）自定义键值对，value 必须为字符串类型。
+- messageSendingOptions:（可选）消息发送配置参数（只对 Android 生效）。支持的属性：
   - isShowNotification: 接收方是否针对此次消息发送展示通知栏通知。默认为 `true`。
   - isRetainOffline: 是否让后台在对方不在线时保存这条离线消息，等到对方上线后再推送给对方。默认为 `true`。
   - isCustomNotificationEnabled: 是否开启自定义接收方通知栏功能，设置为 `true` 后可设置下面的 `notificationTitle` 和 `notificationText`。默认未设置。
