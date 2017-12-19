@@ -35,6 +35,8 @@
   - [sendFileMessage](#sendfilemessage)
   - [retractMessage](#retractmessage)
   - [getHistoryMessages](#gethistorymessages)
+  - [getMessageById](#getmessagebyid)
+  - [deleteMessageById](#deletemessagebyid)
   - [downloadOriginalImage](#downloadoriginalimage)
   - [downloadVoiceFile](#downloadvoicefile)
   - [downloadFile](#downloadfile)
@@ -886,6 +888,54 @@ JMessage.getHistoryMessages({ type: 'single', username: 'username',
 - groupId: string, 对象群组 id。当 `type` 为 'group' 时，`groupId` 为必填。
 - from: number, 第一条消息对应的下标，起始为 0。
 - limit: number, 消息数。当 from = 0 并且 limit = -1 时，返回所有的历史消息。
+
+### getMessageById
+
+根据消息 id 获取消息对象。
+
+#### 示例
+
+```js
+JMessage.getMessageById({ type: 'single', username: 'username', appKey: 'appKey', messageId: '1' },
+  (msg) => {  // Message 对象
+    // do something.
+  }, (error) => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+
+- type: string, 会话类型。可以为 'single' 或 'group'。
+- username: string, 对方用户的用户名。当 `type` 为 'single' 时，`username` 为必填。
+- appKey: string, 对方用户所属应用的 AppKey。如果不填，默认为当前应用。
+- groupId: string, 对象群组 id。当 `type` 为 'group' 时，`groupId` 为必填。
+- messageId: string, 消息对象中的 `id`。
+
+### deleteMessageById
+
+根据 id 删除消息。
+
+#### 示例
+
+```js
+JMessage.deleteMessageById({ type: 'single', username: 'username', appKey: 'appKey', messageId: '1' },
+  (msg) => {  // Message 对象
+    // do something.
+  }, (error) => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+
+- type: string, 会话类型。可以为 'single' 或 'group'。
+- username: string, 对方用户的用户名。当 `type` 为 'single' 时，`username` 为必填。
+- appKey: string, 对方用户所属应用的 AppKey。如果不填，默认为当前应用。
+- groupId: string, 对象群组 id。当 `type` 为 'group' 时，`groupId` 为必填。
+- messageId: string, 消息对象中的 `id`。
 
 ### downloadOriginalImage
 
