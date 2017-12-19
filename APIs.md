@@ -571,7 +571,7 @@ JMessage.sendTextMessage({ type: 'single', username: 'username', appKey: 'appKey
 
 // or
 
-JMessage.sendTextMessage({ type: 'group', groupId: 'target_group_id', text: 'hello world',
+JMessage.sendTextMessage({ type: 'group', groupId: '1111', text: 'hello world',
   extras: {key1: 'value1'}, messageSendingOptions: JMessage.messageSendingOptions },
   (msg) => {
     // do something.
@@ -618,7 +618,7 @@ JMessage.sendImageMessage({ type: 'single', username: 'username', appKey: 'appKe
 
 // or
 
-JMessage.sendImageMessage({ type: 'group', groupId: 'target_group_id', path: 'image_path',
+JMessage.sendImageMessage({ type: 'group', groupId: '1111', path: 'image_path',
   extras: {key1: 'value1'}, messageSendingOptions: JMessage.messageSendingOptions },
   (msg) => {
     // do something.
@@ -667,7 +667,7 @@ JMessage.sendVoiceMessage({ type: 'single', username: 'username', appKey: 'appKe
 
 // or
 
-JMessage.sendVoiceMessage({ type: 'group', groupId: 'target_group_id', path: 'voice_file_path',
+JMessage.sendVoiceMessage({ type: 'group', groupId: '111', path: 'voice_file_path',
   extras: {key1: 'value1'}, messageSendingOptions: JMessage.messageSendingOptions },
   (msg) => {
     // do something.
@@ -712,7 +712,7 @@ JMessage.sendCustomMessage({ type: 'single', username: 'username', appKey: 'appK
 
 // or
 
-JMessage.sendCustomMessage({ type: 'group', groupId: 'target_group_id', path: 'voice_file_path',
+JMessage.sendCustomMessage({ type: 'group', groupId: '111', path: 'voice_file_path',
   customObject: {key1: 'value1'}, messageSendingOptions: JMessage.messageSendingOptions },
   (msg) => {
     // do something.
@@ -757,7 +757,7 @@ JMessage.sendLocationMessage({ type: 'single', username: 'username', appKey: 'ap
 
 // or
 
-JMessage.sendLocationMessage({ type: 'group', groupId: 'target_group_id',
+JMessage.sendLocationMessage({ type: 'group', groupId: '111',
   latitude: 22.54, longitude: 114.06, scale:1, address: '深圳市',
   extras: {key1: 'value1'}, messageSendingOptions: JMessage.messageSendingOptions },
   (msg) => {
@@ -808,7 +808,7 @@ JMessage.sendFileMessage({ type: 'single', username: 'username', appKey: 'appKey
 
 // or
 
-JMessage.sendFileMessage({ type: 'group', groupId: 'target_group_id', path: 'file_path', fileName: 'file_name', extras: {key1: 'value1'}, messageSendingOptions: JMessage.messageSendingOptions },
+JMessage.sendFileMessage({ type: 'group', groupId: '111', path: 'file_path', fileName: 'file_name', extras: {key1: 'value1'}, messageSendingOptions: JMessage.messageSendingOptions },
   (msg) => {
     // do something.
 
@@ -841,11 +841,9 @@ JMessage.sendFileMessage({ type: 'group', groupId: 'target_group_id', path: 'fil
 #### 示例
 
 ```js
-JMessage.retractMessage({type: 'single', username: 'username', appKey: 'appKey',
-  messageId: 'target_msg_id'},
+JMessage.retractMessage({type: 'single', username: 'username', appKey: 'appKey', messageId: '1'},
   () => {
    // do something.
-
   }, (error) => {
     var code = error.code
     var desc = error.description
@@ -874,7 +872,6 @@ JMessage.getHistoryMessages({ type: 'single', username: 'username',
   appKey: 'appKey', from: 0, limit: 10 },
   (msgArr) => { // 以参数形式返回消息对象数组
     // do something.
-
   }, (error) => {
     var code = error.code
     var desc = error.description
@@ -898,11 +895,10 @@ JMessage.getHistoryMessages({ type: 'single', username: 'username',
 
 ```js
 JMessage.downloadOriginalImage({ type: 'single', username: 'username',
-  messageId: 'target_msg_id' },
+  messageId: '1' },
   (result) => {
     var msgId = result.messageId
     var imgPath = result.filePath
-
   }, (error) => {
     var code = error.code
     var desc = error.description
@@ -925,7 +921,7 @@ JMessage.downloadOriginalImage({ type: 'single', username: 'username',
 
 ```js
 JMessage.downloadVoiceFile({ type: 'single', username: 'username',
-  messageId: 'target_msg_id' },
+  messageId: '1' },
   (result) => {
     var msgId = result.messageId
     var imgPath = result.filePath
@@ -952,7 +948,7 @@ JMessage.downloadVoiceFile({ type: 'single', username: 'username',
 
 ```js
 JMessage.downloadFile({ type: 'single', username: 'username',
-  messageId: 'target_msg_id' },
+  messageId: '1' },
   (result) => {
     var msgId = result.messageId
     var imgPath = result.filePath
