@@ -945,7 +945,7 @@ JMessage.deleteMessageById({ type: 'single', username: 'username', appKey: 'appK
 #### 示例
 
 ```js
-JMessage.downloadOriginalImage({ type: 'single', username: 'username', messageId: '1' },
+JMessage.downloadThumbImage({ type: 'single', username: 'username', messageId: '1' },
   (result) => {
     var msgId = result.messageId
     var imgPath = result.filePath
