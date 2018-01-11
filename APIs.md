@@ -37,6 +37,7 @@
   - [getHistoryMessages](#gethistorymessages)
   - [getMessageById](#getmessagebyid)
   - [deleteMessageById](#deletemessagebyid)
+  - [downloadThumbImage](#downloadthumbimage)
   - [downloadOriginalImage](#downloadoriginalimage)
   - [downloadVoiceFile](#downloadvoicefile)
   - [downloadFile](#downloadfile)
@@ -937,15 +938,14 @@ JMessage.deleteMessageById({ type: 'single', username: 'username', appKey: 'appK
 - groupId: string, 对象群组 id。当 `type` 为 'group' 时，`groupId` 为必填。
 - messageId: string, 消息对象中的 `id`。
 
-### downloadOriginalImage
+### downloadThumbImage
 
-下载图片消息原图。如果已经下载，会直接返回本地文件路径，不会重复下载。
+下载图片消息缩略图。如果已经下载，会直接返回本地文件路径，不会重复下载。
 
 #### 示例
 
 ```js
-JMessage.downloadOriginalImage({ type: 'single', username: 'username',
-  messageId: '1' },
+JMessage.downloadOriginalImage({ type: 'single', username: 'username', messageId: '1' },
   (result) => {
     var msgId = result.messageId
     var imgPath = result.filePath
@@ -958,9 +958,34 @@ JMessage.downloadOriginalImage({ type: 'single', username: 'username',
 #### 参数说明
 
 - type: 会话类型。可以为 'single' 或 'group'。
-- username: 对方用户的用户名。当 `type` 为 'single' 时，`username` 为必填。
-- appKey: 对方用户所属应用的 AppKey。如果不填，默认为当前应用。
-- groupId: 对象群组 id。当 `type` 为 'group' 时，`groupId` 为必填。
+- username: 聊天对象的用户名。当 `type` 为 'single' 时，`username` 为必填。
+- appKey: 聊天对象所属应用的 AppKey。如果不填，默认为当前应用。
+- groupId: 消息所属群组的 id。当 `type` 为 'group' 时，`groupId` 为必填。
+- messageId: 图片消息 id。
+
+### downloadOriginalImage
+
+下载图片消息原图。如果已经下载，会直接返回本地文件路径，不会重复下载。
+
+#### 示例
+
+```js
+JMessage.downloadOriginalImage({ type: 'single', username: 'username', messageId: '1' },
+  (result) => {
+    var msgId = result.messageId
+    var imgPath = result.filePath
+  }, (error) => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+
+- type: 会话类型。可以为 'single' 或 'group'。
+- username: 聊天对象的用户名。当 `type` 为 'single' 时，`username` 为必填。
+- appKey: 聊天对象所属应用的 AppKey。如果不填，默认为当前应用。
+- groupId: 消息所属群组的 id。当 `type` 为 'group' 时，`groupId` 为必填。
 - messageId: 图片消息 id。
 
 ### downloadVoiceFile
@@ -970,8 +995,7 @@ JMessage.downloadOriginalImage({ type: 'single', username: 'username',
 #### 示例
 
 ```js
-JMessage.downloadVoiceFile({ type: 'single', username: 'username',
-  messageId: '1' },
+JMessage.downloadVoiceFile({ type: 'single', username: 'username', messageId: '1' },
   (result) => {
     var msgId = result.messageId
     var imgPath = result.filePath
