@@ -144,3 +144,21 @@ JMessage.removeMessageRetractListener(listener)
 
 - conversation: 被撤回消息所属的会话对象
 - retractedMessage: 被撤回的消息对象，但消息内容会被替换为提示内容
+
+## receiveChatRoomMessage
+
+收到聊天室消息。
+
+### 示例
+
+```js
+var listener = function (event) {
+  var messageArray = event.messageArray // 消息数组
+}
+JMessage.addReceiveChatRoomMessageListener(listener)
+JMessage.removeReceiveChatRoomMessageListener(listener)
+```
+
+### 事件属性
+
+- messageArray: 消息数组。

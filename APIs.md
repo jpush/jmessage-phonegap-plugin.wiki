@@ -1,5 +1,3 @@
-## Contents
-
 - [初始化](#初始化)
   - [init](#init)
   - [setDebugMode](#setdebugmode)
@@ -68,7 +66,18 @@
   - [setNoDisturbGlobal](#setnodisturbglobal)
   - [isNoDisturbGlobal](#isnodisturbglobal)
   - [getNoDisturbList](#getnodisturblist)
+- [聊天室](#聊天室)
+  - [getChatRoomInfoListOfApp](#getchatroominfolistofapp)
+  - [getChatRoomInfoListOfUser](#getchatroominfolistofuser)
+  - [getChatRoomInfoListById](#getchatroominfolistbyid)
+  - [getChatRoomOwner](#getchatroomowner)
+  - [enterChatRoom](#enterchatroom)
+  - [exitChatRoom](#exitchatroom)
+  - [getChatRoomConversation](#getchatroomconversation)
+  - [getChatRoomConversationList](#getchatroomconversationlist)
 - [事件监听](#事件监听)
+
+## Contents
 
 > 对于 ionic 项目，需要在 .ts 文件中声明 `declare var JMessage: any`
 
@@ -566,7 +575,6 @@ JMessage.sendTextMessage({ type: 'single', username: 'username', appKey: 'appKey
   text: 'hello world', extras: {key1: 'value1'}, messageSendingOptions: JMessage.messageSendingOptions },
   (msg) => {
     // do something.
-
   }, (error) => {
     var code = error.code
     var desc = error.description
@@ -578,8 +586,18 @@ JMessage.sendTextMessage({ type: 'group', groupId: '1111', text: 'hello world',
   extras: {key1: 'value1'}, messageSendingOptions: JMessage.messageSendingOptions },
   (msg) => {
     // do something.
-
   }, (error) => {
+    var code = error.code
+    var desc = error.description
+  })
+
+// or
+
+JMessage.sendTextMessage({ type: 'chatRoom', roomId: '1', text: 'hello world',
+  extras: {key1: 'value1'}, messageSendingOptions: JMessage.messageSendingOptions },
+  msg => {
+    // do something.
+  }, error => {
     var code = error.code
     var desc = error.description
   })
@@ -587,10 +605,11 @@ JMessage.sendTextMessage({ type: 'group', groupId: '1111', text: 'hello world',
 
 #### 参数说明
 
-- type: 会话类型。可以为 'single' 或 'group'。
+- type: 会话类型。可以为 'single'，'group' 或 'chatRoom'。
 - username: 对方用户的用户名。当 `type` 为 'single' 时，`username` 为必填。
 - appKey: 对方用户所属应用的 AppKey。如果不填，默认为当前应用。
 - groupId: 对象群组 id。当 `type` 为 'group' 时，`groupId` 为必填。
+- roomId: 聊天室 id。
 - text: 消息内容。
 - extras:（可选）自定义键值对，value 必须为字符串类型。
 - messageSendingOptions:（可选）消息发送配置参数（只对 Android 生效）。支持的属性：
@@ -1109,10 +1128,11 @@ JMessage.createConversation({ type: 'single', username: 'username', appKey: 'app
 
 #### 参数说明
 
-- type: 会话类型。可以为 'single' 或 'group'。
+- type: 会话类型。可以为 'single'，'group' 或 'chatRoom'。
 - username: 对方用户的用户名。当 `type` 为 'single' 时，`username` 为必填。
 - appKey: 对方用户所属应用的 AppKey。如果不填，默认为当前应用。
 - groupId: 对象群组 id。当 `type` 为 'group' 时，`groupId` 为必填。
+- roomId: 聊天室 id。当 `type` 为 'chatRoom' 时，为必填。
 
 ### deleteConversation
 
@@ -1133,10 +1153,11 @@ JMessage.deleteConversation({ type: 'single', username: 'username', appKey: 'app
 
 #### 参数说明
 
-- type: 会话类型。可以为 'single' 或 'group'。
+- type: 会话类型。可以为 'single'，'group' 或 'chatRoom'。
 - username: 对方用户的用户名。当 `type` 为 'single' 时，`username` 为必填。
 - appKey: 对方用户所属应用的 AppKey。如果不填，默认为当前应用。
 - groupId: 对象群组 id。当 `type` 为 'group' 时，`groupId` 为必填。
+- roomId: 聊天室 id。当 `type` 为 'chatRoom' 时，为必填。
 
 ### enterConversation
 
@@ -1207,10 +1228,12 @@ JMessage.getConversation({ type: 'single', username: 'username', appKey: 'appKey
 
 #### 参数说明
 
-- type: 会话类型。可以为 'single' 或 'group'。
+- type: 会话类型。可以为 'single'，'group' 或 'chatRoom'。
 - username: 对方用户的用户名。当 `type` 为 'single' 时，`username` 为必填。
 - appKey: 对方用户所属应用的 AppKey。如果不填，默认为当前应用。
 - groupId: 对象群组 id。当 `type` 为 'group' 时，`groupId` 为必填。
+- groupId: 对象群组 id。当 `type` 为 'group' 时，`groupId` 为必填。
+- roomId: 聊天室 id。当 `type` 为 'chatRoom' 时，为必填。
 
 ### getConversations
 
@@ -1566,6 +1589,177 @@ JMessage.getNoDisturbList((result) => {
 - result:
   - userInfoArray: 处于免打扰状态的[用户信息](https://github.com/jpush/jmessage-phonegap-plugin/wiki/Models#userinfo)列表；
   - groupInfoArray: 处于免打扰状态的[群组信息](https://github.com/jpush/jmessage-phonegap-plugin/wiki/Models#groupinfo)列表。
+
+## 聊天室
+
+聊天室和群组最大的区别在于，聊天室的消息没有推送通知和离线保存，也没有常驻成员的概念，只要进入聊天室即可接收消息，开始聊天。
+一旦退出聊天室，便不再会再接收到任何消息、通知或提醒。
+
+目前聊天室只能通过官网控制台或服务端（REST API）进行创建。
+
+目前，仅支持发送文本消息（调用 `sendTextMessage`）。
+
+### getChatRoomInfoListOfApp
+
+分页获取当前应用的聊天室信息。
+
+#### 示例
+
+```js
+JMessage.ChatRoom.getChatRoomInfoListOfApp({ start: 0, count: 10 },
+  messageArray => {
+    for (msg in messageArray) {
+      // do something.
+    }
+  }, error => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+
+- start: 索引的起始位置，
+- count: 要查询的条数。
+
+### getChatRoomInfoListOfUser
+
+获取当前登录用户加入的聊天室信息列表。
+
+#### 示例
+
+```js
+JMessage.ChatRoom.getChatRoomInfoListOfUser(chatRoomInfoList => {
+  for (chatRoomInfo in chatRoomInfoList) {
+    // do something.
+  }
+}, error => {
+  var code = error.code
+  var desc = error.description
+})
+```
+
+### getChatRoomInfoListById
+
+根据聊天室 id 获取聊天室信息。
+
+#### 示例
+
+```js
+JMessage.ChatRoom.getChatRoomInfoListById({ roomIds: ['1', '2'] },
+  chatRoomInfoList => {
+    for (chatRoomInfo in chatRoomInfoList) {
+      // do something.
+    }
+  }, error => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+
+- roomIds: 字符串数组。待查询聊天室的 id 数组。
+
+### getChatRoomOwner
+
+获得聊天室所有者的用户信息。
+
+#### 示例
+
+```js
+JMessage.ChatRoom.getChatRoomOwner({ roomId: '1' },
+  ownerInfo => {
+    // do something.
+  }, error => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+
+- roomId: 字符串，聊天室 id。
+
+### enterChatRoom
+
+进入聊天室。
+用户只有成功调用此接口之后，才能收到聊天室消息，以及在此聊天室中发言。
+成功进入聊天室之后，会将聊天室中最近若干条聊天记录同步到本地并触发 `receiveChatRoomMessage` 事件。
+
+#### 示例
+
+```js
+JMessage.ChatRoom.enterChatRoom({ roomId: '1' },
+  conversation => { // 成功回调中，将返回聊天室会话。
+    // do something.
+  }, error => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+
+- roomId: 字符串，聊天室 id。
+
+### exitChatRoom
+
+离开聊天室。
+成功调用此接口之后，用户将能不在此聊天室收发消息。
+
+#### 示例
+
+```js
+JMessage.ChatRoom.exitChatRoom({ roomId: '1' },
+  () => { // success
+    // do something.
+  }, error => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+
+- roomId: 字符串，聊天室 id。
+
+### getChatRoomConversation
+
+获取聊天室会话信息。
+
+#### 示例
+
+```js
+JMessage.ChatRoom.getChatRoomConversation({ roomId: '1' },
+  conversation => { // success
+    // do something.
+  }, error => {
+    var code = error.code
+    var desc = error.description
+)
+```
+
+#### 参数说明
+
+- roomId: 字符串，聊天室 id。
+
+### getChatRoomConversationList
+
+从本地数据库中获取包含当前登录用户所有聊天室会话的列表。
+
+#### 示例
+
+```js
+JMessage.ChatRoom.getChatRoomConversationList(conversationList => {
+  for (conversation : conversationList) {
+    // do something.
+  }
+}, error => {
+  var code = error.code
+  var desc = error.description
+})
+```
 
 ## 事件监听
 
