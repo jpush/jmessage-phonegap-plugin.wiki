@@ -61,6 +61,19 @@ conversationType: 'single' / 'group',
 target: UserInfo / GroupInfo    // 聊天对象信息
 ```
 
+## ChatRoom
+
+```js
+roomId: string,   // 聊天室 id
+type: 'chatRoom',
+name: string,     // 聊天室名称
+appKey: string,   // 聊天室所属应用的 App Key
+description: string, // 聊天室描述信息
+createTime: number, // 创建日期，单位：秒
+maxMemberCount: number, // 最大成员数
+memberCount: number     // 当前成员数
+```
+
 ## Message
 
 ### TextMessage
