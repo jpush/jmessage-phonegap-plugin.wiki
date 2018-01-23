@@ -3,6 +3,7 @@
 - [UserInfo](#userinfo)
 - [GroupInfo](#groupinfo)
 - [Conversation](#conversation)
+- [ChatRoom](#chatroom)
 - [Message](#message)
   - [TextMessage](#textmessage)
   - [ImageMessage](#imagemessage)
