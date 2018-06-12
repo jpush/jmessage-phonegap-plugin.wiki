@@ -39,6 +39,7 @@ extras: object              // 自定义键值对
 ```js
 type: 'group',
 id: string,                 // 群组 id
+groupType: string           // 'private' | 'public'
 name: string,               // 群组名称
 desc: string,               // 群组描述
 level: number,              // 群组等级，默认等级 4
