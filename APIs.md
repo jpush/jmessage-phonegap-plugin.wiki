@@ -24,7 +24,6 @@
   - [blockGroupMessage](#blockgroupmessage)
   - [isGroupBlocked](#isgroupblocked)
   - [getBlockedGroupList](#getblockedgrouplist)
-  
   - [addGroupAdmins](#addgroupadmins)
   - [removeGroupAdmins](#removegroupadmins)
   - [changeGroupType](#changegrouptype)
@@ -32,6 +31,12 @@
   - [applyJoinGroup](#applyjoingroup)
   - [processApplyJoinGroup](#processapplyjoingroup)
   - [dissolveGroup](#dissolvegroup)
+  - [addGroupAdmins](#addgroupadmins)
+  - [removeGroupAdmins](#removegroupadmins)
+  - [changeGroupType](#changegrouptype)
+  - [getPublicGroupInfos](#getpublicgroupinfos)
+  - [applyJoinGroup](#applyjoingroup)
+  - [processApplyJoinGroup](#processapplyjoingroup)
 - [聊天](#聊天)
   - [sendTextMessage](#sendtextmessage)
   - [sendImageMessage](#sendimagemessage)
@@ -261,7 +266,7 @@ JMessage.updateMyAvatar({ imgPath: 'img_local_path' },
 #### 参数说明
 
 - imgPath: 本地图片文件的绝对路径地址。注意在 Android 6.0 及以上版本系统中，需要动态请求 `WRITE_EXTERNAL_STORAGE` 权限。
-两个系统中的图片路径分别类似于：
+  两个系统中的图片路径分别类似于：
 
   - Android：`/storage/emulated/0/DCIM/Camera/IMG_20160526_130223.jpg`
   - iOS：`/var/mobile/Containers/Data/Application/7DC5CDFF-6581-4AD3-B165-B604EBAB1250/tmp/photo.jpg`

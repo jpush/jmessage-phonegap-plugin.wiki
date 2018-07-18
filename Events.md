@@ -9,6 +9,9 @@
 - [loginStateChanged](#loginstatechanged): 登录状态变更
 - [contactNotify](#contactnotify): 好友相关事件
 - [retractMessage](#retractMessage): 消息撤回
+- [receiveApplyJoinGroupApproval](#receiveapplyjoingroupapproval):接收入群申请事件
+- [receiveGroupAdminReject](#receivegroupadminreject):管理员拒绝入群申请事件
+- [receiveGroupAdminApproval](#receivegroupadminapproval):管理员同意入群申请事件
 
 ## receiveMessage
 
@@ -162,3 +165,69 @@ JMessage.removeReceiveChatRoomMessageListener(listener)
 ### 事件属性
 
 - messageArray: 消息数组。
+
+
+
+## receiveApplyJoinGroupApproval
+
+监听接收入群申请事件
+
+##### 示例
+
+```javascript
+var listener = (result) => { }
+
+JMessage.addReceiveApplyJoinGroupApprovalListener(listener) // 添加监听
+JMessage.removeReceiveApplyJoinGroupApprovalListener(listener) // 移除监听(一般在 componentWillUnmount 中调用)
+```
+
+##### 回调参数说明
+
+- event
+  - eventId (string)：消息 id。
+  - groupId (string)：申请入群的 groudId。
+  - isInitiativeApply (boolean)：是否是用户主动申请入群，YES：主动申请加入，NO：被邀请加入
+  - sendApplyUser ([{UserInfo}])：发送申请的用户
+  - reason (string)：入群原因
+
+## receiveGroupAdminReject
+
+监听管理员拒绝入群申请事件
+
+##### 示例
+
+```javascript
+var listener = (result) => { }
+
+JMessage.addReceiveGroupAdminRejectListener(listener) // 添加监听
+JMessage.removeReceiveGroupAdminRejectListener(listener) // 移除监听(一般在 componentWillUnmount 中调用)
+```
+
+##### 回调参数说明
+
+- result
+  - eventId (string): 消息 id。
+  - rejectReason (string): 拒绝原因。
+  - groupManager ({UserInfo}): 操作的管理员
+
+## receiveGroupAdminApproval
+
+监听管理员同意入群申请事件
+
+##### 示例
+
+```javascript
+var listener = (result) => { }
+
+JMessage.addReceiveGroupAdminApprovalListener(listener) // 添加监听
+JMessage.removeReceiveGroupAdminApprovalListener(listener) // 移除监听(一般在 componentWillUnmount 中调用)
+```
+
+##### 回调参数说明
+
+- result
+  - isAgreeApply (boolean): 管理员是否同意申请，YES：同意，NO：拒绝.
+  - applyEventID (string): 申请入群事件的事件 id.
+  - groupId (string): 群 gid.
+  - groupAdmin {GroupInfo}: 操作的管理员.
+  - users [{UserInfo}]: 申请或被邀请加入群的用户，即：实际入群的用户
