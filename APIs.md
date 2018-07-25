@@ -89,7 +89,7 @@
   - [getChatRoomConversation](#getchatroomconversation)
   - [getChatRoomConversationList](#getchatroomconversationlist)
 - [其他](#其他)
-  - [setBadge](#setBadge)
+  - [setBadge](#setbadge)
 - [事件监听](#事件监听)
 
 ## Contents
