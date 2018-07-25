@@ -88,6 +88,8 @@
   - [exitChatRoom](#exitchatroom)
   - [getChatRoomConversation](#getchatroomconversation)
   - [getChatRoomConversationList](#getchatroomconversationlist)
+- [其他](#其他)
+  - [setBadge](#setBadge)
 - [事件监听](#事件监听)
 
 ## Contents
@@ -1914,6 +1916,17 @@ JMessage.ChatRoom.getChatRoomConversationList(conversationList => {
   var code = error.code
   var desc = error.description
 })
+```
+
+## 其他
+### setBadge
+
+设置 JMessage 服务器角标。
+
+#### 示例
+
+```javascript
+JMessage.setBadge({badge: 0})
 ```
 
 ## 事件监听
