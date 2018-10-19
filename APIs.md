@@ -769,7 +769,7 @@ JMessage.sendTextMessage({ type: 'chatRoom', roomId: '1', text: 'hello world',
 - roomId: 聊天室 id。
 - text: 消息内容。
 - extras:（可选）自定义键值对，value 必须为字符串类型。
-- messageSendingOptions:（可选）消息发送配置参数（只对 Android 生效）。支持的属性：
+- messageSendingOptions:（可选）消息发送配置参数。支持的属性：
   - isShowNotification: 接收方是否针对此次消息发送展示通知栏通知。默认为 `true`。
   - isRetainOffline: 是否让后台在对方不在线时保存这条离线消息，等到对方上线后再推送给对方。默认为 `true`。
   - isCustomNotificationEnabled: 是否开启自定义接收方通知栏功能，设置为 `true` 后可设置下面的 `notificationTitle` 和 `notificationText`。默认未设置。
@@ -818,7 +818,7 @@ JMessage.sendImageMessage({ type: 'group', groupId: '1111', path: 'image_path',
   - Android：`/storage/emulated/0/DCIM/Camera/IMG_20160526_130223.jpg`
   - iOS：`/var/mobile/Containers/Data/Application/7DC5CDFF-6581-4AD3-B165-B604EBAB1250/tmp/photo.jpg`
 - extras: 自定义键值对，value 必须为字符串类型。
-- messageSendingOptions: 消息发送配置参数（只对 Android 生效）。支持的属性：
+- messageSendingOptions: 消息发送配置参数。支持的属性：
   - isShowNotification: 接收方是否针对此次消息发送展示通知栏通知。默认为 `true`。
   - isRetainOffline: 是否让后台在对方不在线时保存这条离线消息，等到对方上线后再推送给对方。默认为 `true`。
   - isCustomNotificationEnabled: 是否开启自定义接收方通知栏功能，设置为 `true` 后可设置下面的 `notificationTitle` 和 `notificationText`。默认未设置。
@@ -865,7 +865,7 @@ JMessage.sendVoiceMessage({ type: 'group', groupId: '111', path: 'voice_file_pat
 - groupId: 对象群组 id。当 `type` 为 'group' 时，`groupId` 为必填。
 - path: 本地音频文件的绝对路径。
 - extras:（可选）自定义键值对，value 必须为字符串类型。
-- messageSendingOptions:（可选）消息发送配置参数（只对 Android 生效）。支持的属性：
+- messageSendingOptions:（可选）消息发送配置参数。支持的属性：
   - isShowNotification: 接收方是否针对此次消息发送展示通知栏通知。默认为 `true`。
   - isRetainOffline: 是否让后台在对方不在线时保存这条离线消息，等到对方上线后再推送给对方。默认为 `true`。
   - isCustomNotificationEnabled: 是否开启自定义接收方通知栏功能，设置为 `true` 后可设置下面的 `notificationTitle` 和 `notificationText`。默认未设置。
@@ -909,7 +909,7 @@ JMessage.sendCustomMessage({ type: 'group', groupId: '111', path: 'voice_file_pa
 - appKey: 对方用户所属应用的 AppKey。如果不填，默认为当前应用。
 - groupId: 对象群组 id。当 `type` 为 'group' 时，`groupId` 为必填。
 - customObject: 自定义键值对，`value` 必须为字符串类型。
-- messageSendingOptions:（可选）消息发送配置参数（只对 Android 生效）。支持的属性：
+- messageSendingOptions:（可选）消息发送配置参数。支持的属性：
   - isShowNotification: 接收方是否针对此次消息发送展示通知栏通知。默认为 `true`。
   - isRetainOffline: 是否让后台在对方不在线时保存这条离线消息，等到对方上线后再推送给对方。默认为 `true`。
   - isCustomNotificationEnabled: 是否开启自定义接收方通知栏功能，设置为 `true` 后可设置下面的 `notificationTitle` 和 `notificationText`。默认未设置。
@@ -959,7 +959,7 @@ JMessage.sendLocationMessage({ type: 'group', groupId: '111',
 - scale: 地图缩放比例。
 - address: 详细地址。
 - extras:（可选）自定义键值对，value 必须为字符串类型。
-- messageSendingOptions:（可选）消息发送配置参数（只对 Android 生效）。支持的属性：
+- messageSendingOptions:（可选）消息发送配置参数。支持的属性：
   - isShowNotification: 接收方是否针对此次消息发送展示通知栏通知。默认为 `true`。
   - isRetainOffline: 是否让后台在对方不在线时保存这条离线消息，等到对方上线后再推送给对方。默认为 `true`。
   - isCustomNotificationEnabled: 是否开启自定义接收方通知栏功能，设置为 `true` 后可设置下面的 `notificationTitle` 和 `notificationText`。默认未设置。
@@ -1006,7 +1006,7 @@ JMessage.sendFileMessage({ type: 'group', groupId: '111', path: 'file_path', fil
 - path: 本地文件的绝对路径。
 - fileName:（可选）上传后文件的文件名。如果不填或为空，则默认使用文件原名。
 - extras:（可选）自定义键值对，value 必须为字符串类型。
-- messageSendingOptions:（可选）消息发送配置参数（只对 Android 生效）。支持的属性：
+- messageSendingOptions:（可选）消息发送配置参数。支持的属性：
   - isShowNotification: 接收方是否针对此次消息发送展示通知栏通知。默认为 `true`。
   - isRetainOffline: 是否让后台在对方不在线时保存这条离线消息，等到对方上线后再推送给对方。默认为 `true`。
   - isCustomNotificationEnabled: 是否开启自定义接收方通知栏功能，设置为 `true` 后可设置下面的 `notificationTitle` 和 `notificationText`。默认未设置。
