@@ -61,6 +61,7 @@
   - [exitConversation](#exitconversation)
   - [getConversation](#getconversation)
   - [getConversations](#getconversations)
+  - [getAllUnreadCount](#getallunreadcount)
   - [resetUnreadMessageCount](#resetunreadmessagecount)
 - [好友](#好友)
   - [sendInvitationRequest](#sendinvitationrequest)
@@ -1405,6 +1406,18 @@ JMessage.getConversations((conArr) => { // conArr: 会话数组。
 }, (error) => {
     var code = error.code
     var desc = error.description
+})
+```
+
+### getAllUnreadCount
+
+获取所有会话未读消息总数
+
+#### 示例
+
+```js
+JMessage.getAllUnreadCount(({count}) => {
+  console.log(count)
 })
 ```
 
