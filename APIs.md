@@ -24,12 +24,6 @@
   - [blockGroupMessage](#blockgroupmessage)
   - [isGroupBlocked](#isgroupblocked)
   - [getBlockedGroupList](#getblockedgrouplist)
-  - [addGroupAdmins](#addgroupadmins)
-  - [removeGroupAdmins](#removegroupadmins)
-  - [changeGroupType](#changegrouptype)
-  - [getPublicGroupInfos](#getpublicgroupinfos)
-  - [applyJoinGroup](#applyjoingroup)
-  - [processApplyJoinGroup](#processapplyjoingroup)
   - [dissolveGroup](#dissolvegroup)
   - [addGroupAdmins](#addgroupadmins)
   - [removeGroupAdmins](#removegroupadmins)
@@ -37,6 +31,11 @@
   - [getPublicGroupInfos](#getpublicgroupinfos)
   - [applyJoinGroup](#applyjoingroup)
   - [processApplyJoinGroup](#processapplyjoingroup)
+  - [transferGroupOwner](#transfergroupowner)
+  - [setGroupMemberSilence](#setgroupmembersilence)
+  - [isSilenceMember](#issilencemember)
+  - [setGroupNickname](#setgroupnickname)
+  - [groupSilenceMembers](#groupsilencemembers)
 - [聊天](#聊天)
   - [sendTextMessage](#sendtextmessage)
   - [sendImageMessage](#sendimagemessage)
@@ -685,7 +684,7 @@ JMessage.getPublicGroupInfos({ appKey: 'my_appkey', start: 0, count: 20 },
 
 #### 示例
 ```js
-JMessage.applyJoinGroup({ appKey: 'group_id', reason: 'Hello I from ...' },
+JMessage.applyJoinGroup({ groupId: 'group_id', reason: 'Hello I from ...' },
   () => {  
     // do something.
 
@@ -716,6 +715,112 @@ JMessage.processApplyJoinGroup({ events: ['ex_event_id_1', 'ex_event_id_2'], rea
 #### 参数说明
 - events (array<string>): eventId 数组,当有用户申请入群的时候(或者被要求)会回调一个 event(通过 addReceiveApplyJoinGroupApprovalListener 监听)，每个 event 会有个 id，用于审核入群操作。
 - reason (string): 入群理由。
+
+### transferGroupOwner
+
+移交群主
+
+#### 示例
+```js
+JMessage.transferGroupOwner({ groupId: 'group_id', username: 'ex_username', appKey: 'ex_appKey'},
+  () => {  
+    // do something.
+
+  }, (error) => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+- groupId (string): 指定操作的群 groupId。
+- username (string): 待移交者用户名
+- appKey (string): 待移交者 appKey, 若传入空则默认使用本应用 appKey
+
+### setGroupMemberSilence
+
+设置禁言或解禁用户
+
+#### 示例
+```js
+JMessage.setGroupMemberSilence({ groupId: 'group_id', username: 'ex_username', appKey: 'ex_appKey', isSilence: true},
+  () => {  
+    // do something.
+
+  }, (error) => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+- groupId (string): 指定操作的群 groupId。
+- username (string): 待设置群成员的 username
+- appKey (string): 待设置群成员的 appKey，传入空则默认使用本应用 appKey
+- isSilence (Boolean): true 设置禁言， false 取消禁言
+
+### isSilenceMember
+
+判断用户是否被禁言
+
+#### 示例
+```js
+JMessage.isSilenceMember({ groupId: 'group_id', username: 'ex_username', appKey: 'ex_appKey'},
+  () => {  
+    // do something.
+
+  }, (error) => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+- groupId (string): 指定操作的群 groupId。
+- username (string): 待判断群成员的 username
+- appKey (string): 待判断群成员的 appKey，传入空则默认使用本应用 appKey
+
+### setGroupNickname
+
+设置群成员昵称
+
+#### 示例
+```js
+JMessage.setGroupNickname({ groupId: 'group_id', username: 'ex_username', appKey: 'ex_appKey', nickName: "ex_nikename"},
+  () => {  
+    // do something.
+
+  }, (error) => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+- groupId (string): 指定操作的群 groupId。
+- username (string): 待设置群成员的 username
+- appKey (string): 待设置群成员的 appKey，传入空则默认使用本应用 appKey
+- nickName (string): 设置的昵称
+
+
+### groupSilenceMembers
+
+获取群禁言列表 （注意在获取群列表成功后该方法才有效）
+
+#### 示例
+```js
+JMessage.groupSilenceMembers({ groupId: 'group_id'},
+  (groupMemberInfoArray) => {  // 群成员数组
+    // do something.
+
+  }, (error) => {
+    var code = error.code
+    var desc = error.description
+  })
+```
+
+#### 参数说明
+- groupId (string): 指定操作的群 groupId。
 
 
 ## 聊天
