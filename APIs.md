@@ -481,7 +481,7 @@ JMessage.removeGroupMembers({ id: 'groupId', usernameArray: ['user1', 'user2'], 
 
 ```js
 JMessage.getGroupMembers({ id: 'groupId' },
-  (userArray) => {  // 用户对象数组
+  (groupMemberInfoArray) => {  // 群成员数组
     // do something.
 
   }, (error) => {
