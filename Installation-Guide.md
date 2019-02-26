@@ -35,8 +35,10 @@ $ cordova plugin add <plugin_local_path> --variable APP_KEY=your_app_key
 
 如果使用了 Ionic，可以再安装 @jiguang-ionic/jpush 包，适配 ionic-native：
 
-```
+```shell
 npm install --save @jiguang-ionic/jmessage
+
+# npm install --save @jiguang-ionic/jmessage@3.0.0+     for ionic4
 ```
 
 然后在 *app.module.ts* 中增加：
