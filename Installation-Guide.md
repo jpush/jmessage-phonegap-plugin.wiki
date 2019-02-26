@@ -42,7 +42,10 @@ npm install --save @jiguang-ionic/jmessage
 然后在 *app.module.ts* 中增加：
 
 ```
-import { JMessagePlugin } from '@jiguang-ionic/jmessage';
+
+import { JMessagePlugin } from '@jiguang-ionic/jmessage';  // @jiguang-ionic/jmessage@2.0.0+
+
+import { JMessagePlugin } from '@jiguang-ionic/jmessage/ngx';  // @jiguang-ionic/jmessage@3.0.0+
 ...
   providers: [
     ...
